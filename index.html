@@ -1088,109 +1088,753 @@
     </div>
 
 
-    <form class="quote-form" id="quoteForm">
+<form class="quote-form" id="quoteForm">
 
-      <div class="form-grid">
+<style>
+.quote-step {
+  display: none;
+}
 
-        <div class="field">
-          <label for="name">Full Name *</label>
-          <input
-            type="text"
-            id="name"
-            name="name"
-            required>
-        </div>
+.quote-step.active {
+  display: block;
+}
 
-        <div class="field">
-          <label for="phone">Phone *</label>
-          <input
-            type="tel"
-            id="phone"
-            name="phone"
-            required>
-        </div>
+.quote-progress {
+  margin-bottom: 28px;
+}
 
-        <div class="field">
-          <label for="email">Email</label>
-          <input
-            type="email"
-            id="email"
-            name="email">
-        </div>
+.quote-progress-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
 
-        <div class="field">
-          <label for="zip">ZIP Code</label>
-          <input
-            type="text"
-            id="zip"
-            name="zip">
-        </div>
+.quote-progress-bar {
+  width: 100%;
+  height: 6px;
+  background: #e5e7eb;
+  border-radius: 10px;
+  overflow: hidden;
+}
 
-        <div class="field full">
-          <label for="project">
-            Project Type *
-          </label>
+.quote-progress-fill {
+  height: 100%;
+  width: 14.28%;
+  background: #111827;
+  transition: width .3s ease;
+}
 
-          <select id="project" name="project" required>
+.quote-question {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
 
-            <option value="">
-              Select project type
-            </option>
+.quote-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
 
-            <option>Lighting</option>
-            <option>Ceiling Fan</option>
-            <option>Outlet / Switch</option>
-            <option>Troubleshooting</option>
-            <option>EV Charger</option>
-            <option>Electrical Upgrade</option>
-            <option>Other</option>
+.quote-option {
+  border: 1px solid #d1d5db;
+  background: #fff;
+  border-radius: 12px;
+  padding: 18px;
+  cursor: pointer;
+  text-align: left;
+  font-size: 16px;
+  font-weight: 600;
+  transition: .2s;
+}
 
-          </select>
+.quote-option:hover {
+  border-color: #111827;
+  transform: translateY(-1px);
+}
 
-        </div>
+.quote-option.selected {
+  border: 2px solid #111827;
+  background: #f3f4f6;
+}
 
-        <div class="field full">
+.quote-field {
+  margin-bottom: 18px;
+}
 
-          <label for="details">
-            Tell us about your project *
-          </label>
+.quote-field label {
+  display: block;
+  margin-bottom: 7px;
+  font-weight: 600;
+}
 
-          <textarea
-            id="details"
-            name="details"
-            placeholder="Describe what you need help with..."
-            required></textarea>
+.quote-field input,
+.quote-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  font-size: 16px;
+  font-family: inherit;
+}
 
-        </div>
+.quote-field textarea {
+  min-height: 130px;
+  resize: vertical;
+}
 
-      </div>
+.quote-buttons {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.quote-next,
+.quote-back {
+  padding: 13px 22px;
+  border-radius: 10px;
+  border: none;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.quote-next {
+  background: #111827;
+  color: white;
+  margin-left: auto;
+}
+
+.quote-back {
+  background: #e5e7eb;
+  color: #111827;
+}
+
+.quote-review {
+  background: #f8fafc;
+  border-radius: 12px;
+  padding: 18px;
+}
+
+.quote-review-row {
+  padding: 10px 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.quote-review-row:last-child {
+  border-bottom: none;
+}
+
+.quote-review-label {
+  font-size: 13px;
+  color: #6b7280;
+  margin-bottom: 3px;
+}
+
+.quote-review-value {
+  font-weight: 600;
+}
+
+.quote-success {
+  display: none;
+  text-align: center;
+  padding: 30px 10px;
+}
+
+.quote-success h3 {
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+@media (max-width: 600px) {
+  .quote-options {
+    grid-template-columns: 1fr;
+  }
+
+  .quote-question {
+    font-size: 21px;
+  }
+
+  .quote-buttons {
+    flex-direction: column-reverse;
+  }
+
+  .quote-next,
+  .quote-back {
+    width: 100%;
+  }
+}
+</style>
 
 
-      <label class="checkbox">
+<!-- PROGRESS -->
 
-        <input
-          type="checkbox"
-          id="smsConsent"
-          name="smsConsent"
-          required>
+<div class="quote-progress">
+  <div class="quote-progress-top">
+    <span id="quoteStepText">Step 1 of 7</span>
+    <span id="quoteStepPercent">14%</span>
+  </div>
 
-        <span>
-          I agree to receive text messages from STAN ELECTRIC
-          regarding my request. Message frequency may vary.
-          Message and data rates may apply.
-        </span>
-
-      </label>
+  <div class="quote-progress-bar">
+    <div class="quote-progress-fill" id="quoteProgressFill"></div>
+  </div>
+</div>
 
 
-      <button
-        type="submit"
-        class="submit-button">
-        Submit Request
-      </button>
+<!-- STEP 1 -->
 
-    </form>
+<div class="quote-step active" data-step="1">
 
+  <div class="quote-question">
+    What service do you need?
+  </div>
+
+  <div class="quote-options">
+
+    <button type="button" class="quote-option" data-field="service" data-value="Lighting">
+      Lighting
+    </button>
+
+    <button type="button" class="quote-option" data-field="service" data-value="Ceiling Fan">
+      Ceiling Fan
+    </button>
+
+    <button type="button" class="quote-option" data-field="service" data-value="Outlet / Switch">
+      Outlet / Switch
+    </button>
+
+    <button type="button" class="quote-option" data-field="service" data-value="Troubleshooting">
+      Troubleshooting
+    </button>
+
+    <button type="button" class="quote-option" data-field="service" data-value="EV Charger">
+      EV Charger
+    </button>
+
+    <button type="button" class="quote-option" data-field="service" data-value="Electrical Upgrade">
+      Electrical Upgrade
+    </button>
+
+    <button type="button" class="quote-option" data-field="service" data-value="Other">
+      Other
+    </button>
+
+  </div>
+
+</div>
+
+
+<!-- STEP 2 -->
+
+<div class="quote-step" data-step="2">
+
+  <div class="quote-question">
+    What do you need done?
+  </div>
+
+  <div class="quote-options" id="serviceDetailsOptions">
+
+    <button type="button" class="quote-option" data-field="task" data-value="Install">
+      Install something
+    </button>
+
+    <button type="button" class="quote-option" data-field="task" data-value="Replace">
+      Replace something
+    </button>
+
+    <button type="button" class="quote-option" data-field="task" data-value="Repair">
+      Repair something
+    </button>
+
+    <button type="button" class="quote-option" data-field="task" data-value="Troubleshoot">
+      Find a problem
+    </button>
+
+    <button type="button" class="quote-option" data-field="task" data-value="New electrical circuit">
+      Add a new circuit
+    </button>
+
+    <button type="button" class="quote-option" data-field="task" data-value="Other">
+      Something else
+    </button>
+
+  </div>
+
+  <div class="quote-buttons">
+    <button type="button" class="quote-back" onclick="quoteBack()">
+      Back
+    </button>
+
+    <button type="button" class="quote-next" onclick="quoteNext()">
+      Continue
+    </button>
+  </div>
+
+</div>
+
+
+<!-- STEP 3 -->
+
+<div class="quote-step" data-step="3">
+
+  <div class="quote-question">
+    Where is the project?
+  </div>
+
+  <div class="quote-field">
+
+    <label for="quoteZip">
+      ZIP Code
+    </label>
+
+    <input
+      type="text"
+      id="quoteZip"
+      name="zip"
+      inputmode="numeric"
+      maxlength="5"
+      placeholder="30040"
+    >
+
+  </div>
+
+  <div class="quote-buttons">
+
+    <button type="button" class="quote-back" onclick="quoteBack()">
+      Back
+    </button>
+
+    <button type="button" class="quote-next" onclick="quoteNext()">
+      Continue
+    </button>
+
+  </div>
+
+</div>
+
+
+<!-- STEP 4 -->
+
+<div class="quote-step" data-step="4">
+
+  <div class="quote-question">
+    When do you need service?
+  </div>
+
+  <div class="quote-options">
+
+    <button type="button" class="quote-option" data-field="timing" data-value="As soon as possible">
+      As soon as possible
+    </button>
+
+    <button type="button" class="quote-option" data-field="timing" data-value="This week">
+      This week
+    </button>
+
+    <button type="button" class="quote-option" data-field="timing" data-value="Flexible">
+      I'm flexible
+    </button>
+
+  </div>
+
+</div>
+
+
+<!-- STEP 5 -->
+
+<div class="quote-step" data-step="5">
+
+  <div class="quote-question">
+    Tell us more about the project
+  </div>
+
+  <div class="quote-field">
+
+    <label for="quoteDetails">
+      Project details
+    </label>
+
+    <textarea
+      id="quoteDetails"
+      name="details"
+      placeholder="Describe what you need help with..."
+    ></textarea>
+
+  </div>
+
+  <div class="quote-buttons">
+
+    <button type="button" class="quote-back" onclick="quoteBack()">
+      Back
+    </button>
+
+    <button type="button" class="quote-next" onclick="quoteNext()">
+      Continue
+    </button>
+
+  </div>
+
+</div>
+
+
+<!-- STEP 6 -->
+
+<div class="quote-step" data-step="6">
+
+  <div class="quote-question">
+    Your information
+  </div>
+
+  <div class="quote-field">
+
+    <label for="quoteName">
+      Full Name *
+    </label>
+
+    <input
+      type="text"
+      id="quoteName"
+      name="name"
+      required
+      placeholder="Your name"
+    >
+
+  </div>
+
+  <div class="quote-field">
+
+    <label for="quotePhone">
+      Phone *
+    </label>
+
+    <input
+      type="tel"
+      id="quotePhone"
+      name="phone"
+      required
+      placeholder="(404) 555-1234"
+    >
+
+  </div>
+
+  <div class="quote-field">
+
+    <label for="quoteEmail">
+      Email
+    </label>
+
+    <input
+      type="email"
+      id="quoteEmail"
+      name="email"
+      placeholder="you@example.com"
+    >
+
+  </div>
+
+  <div class="quote-buttons">
+
+    <button type="button" class="quote-back" onclick="quoteBack()">
+      Back
+    </button>
+
+    <button type="button" class="quote-next" onclick="quoteNext()">
+      Review Request
+    </button>
+
+  </div>
+
+</div>
+
+
+<!-- STEP 7 -->
+
+<div class="quote-step" data-step="7">
+
+  <div class="quote-question">
+    Review your request
+  </div>
+
+  <div class="quote-review">
+
+    <div class="quote-review-row">
+      <div class="quote-review-label">Service</div>
+      <div class="quote-review-value" id="reviewService">—</div>
+    </div>
+
+    <div class="quote-review-row">
+      <div class="quote-review-label">What you need done</div>
+      <div class="quote-review-value" id="reviewTask">—</div>
+    </div>
+
+    <div class="quote-review-row">
+      <div class="quote-review-label">ZIP Code</div>
+      <div class="quote-review-value" id="reviewZip">—</div>
+    </div>
+
+    <div class="quote-review-row">
+      <div class="quote-review-label">Timing</div>
+      <div class="quote-review-value" id="reviewTiming">—</div>
+    </div>
+
+    <div class="quote-review-row">
+      <div class="quote-review-label">Project Details</div>
+      <div class="quote-review-value" id="reviewDetails">—</div>
+    </div>
+
+    <div class="quote-review-row">
+      <div class="quote-review-label">Name</div>
+      <div class="quote-review-value" id="reviewName">—</div>
+    </div>
+
+    <div class="quote-review-row">
+      <div class="quote-review-label">Phone</div>
+      <div class="quote-review-value" id="reviewPhone">—</div>
+    </div>
+
+    <div class="quote-review-row">
+      <div class="quote-review-label">Email</div>
+      <div class="quote-review-value" id="reviewEmail">—</div>
+    </div>
+
+  </div>
+
+  <div class="quote-buttons">
+
+    <button type="button" class="quote-back" onclick="quoteBack()">
+      Back
+    </button>
+
+    <button type="submit" class="quote-next">
+      Submit Request
+    </button>
+
+  </div>
+
+</div>
+
+
+<!-- SUCCESS MESSAGE -->
+
+<div class="quote-success" id="quoteSuccess">
+
+  <h3>Request received</h3>
+
+  <p>
+    Thank you. STAN ELECTRIC will contact you to discuss your project.
+  </p>
+
+</div>
+
+
+<script>
+
+let quoteCurrentStep = 1;
+const quoteTotalSteps = 7;
+
+const quoteData = {
+  service: "",
+  task: "",
+  zip: "",
+  timing: "",
+  details: "",
+  name: "",
+  phone: "",
+  email: ""
+};
+
+
+function quoteShowStep(step) {
+
+  document.querySelectorAll(".quote-step").forEach(function(el) {
+    el.classList.remove("active");
+  });
+
+  const current = document.querySelector(
+    '.quote-step[data-step="' + step + '"]'
+  );
+
+  if (current) {
+    current.classList.add("active");
+  }
+
+  const percent = Math.round((step / quoteTotalSteps) * 100);
+
+  document.getElementById("quoteStepText").textContent =
+    "Step " + step + " of " + quoteTotalSteps;
+
+  document.getElementById("quoteStepPercent").textContent =
+    percent + "%";
+
+  document.getElementById("quoteProgressFill").style.width =
+    percent + "%";
+
+  window.scrollTo({
+    top: document.getElementById("quoteForm").offsetTop - 80,
+    behavior: "smooth"
+  });
+
+  if (step === 7) {
+    quoteUpdateReview();
+  }
+}
+
+
+function quoteSaveFields() {
+
+  quoteData.zip =
+    document.getElementById("quoteZip").value.trim();
+
+  quoteData.details =
+    document.getElementById("quoteDetails").value.trim();
+
+  quoteData.name =
+    document.getElementById("quoteName").value.trim();
+
+  quoteData.phone =
+    document.getElementById("quotePhone").value.trim();
+
+  quoteData.email =
+    document.getElementById("quoteEmail").value.trim();
+}
+
+
+function quoteNext() {
+
+  quoteSaveFields();
+
+  if (quoteCurrentStep === 2 && !quoteData.task) {
+    alert("Please select an option.");
+    return;
+  }
+
+  if (quoteCurrentStep === 3 && !quoteData.zip) {
+    alert("Please enter your ZIP Code.");
+    return;
+  }
+
+  if (quoteCurrentStep === 5 && !quoteData.details) {
+    alert("Please tell us a little about your project.");
+    return;
+  }
+
+  if (quoteCurrentStep === 6) {
+
+    if (!quoteData.name) {
+      alert("Please enter your name.");
+      return;
+    }
+
+    if (!quoteData.phone) {
+      alert("Please enter your phone number.");
+      return;
+    }
+  }
+
+  if (quoteCurrentStep < quoteTotalSteps) {
+    quoteCurrentStep++;
+    quoteShowStep(quoteCurrentStep);
+  }
+}
+
+
+function quoteBack() {
+
+  quoteSaveFields();
+
+  if (quoteCurrentStep > 1) {
+    quoteCurrentStep--;
+    quoteShowStep(quoteCurrentStep);
+  }
+}
+
+
+document.querySelectorAll(".quote-option").forEach(function(button) {
+
+  button.addEventListener("click", function() {
+
+    const field = button.dataset.field;
+    const value = button.dataset.value;
+
+    document
+      .querySelectorAll('.quote-option[data-field="' + field + '"]')
+      .forEach(function(item) {
+        item.classList.remove("selected");
+      });
+
+    button.classList.add("selected");
+
+    quoteData[field] = value;
+
+    if (quoteCurrentStep === 1) {
+      quoteCurrentStep = 2;
+      quoteShowStep(2);
+    }
+
+    if (quoteCurrentStep === 4) {
+      quoteCurrentStep = 5;
+      quoteShowStep(5);
+    }
+
+  });
+
+});
+
+
+function quoteUpdateReview() {
+
+  quoteSaveFields();
+
+  document.getElementById("reviewService").textContent =
+    quoteData.service || "—";
+
+  document.getElementById("reviewTask").textContent =
+    quoteData.task || "—";
+
+  document.getElementById("reviewZip").textContent =
+    quoteData.zip || "—";
+
+  document.getElementById("reviewTiming").textContent =
+    quoteData.timing || "—";
+
+  document.getElementById("reviewDetails").textContent =
+    quoteData.details || "—";
+
+  document.getElementById("reviewName").textContent =
+    quoteData.name || "—";
+
+  document.getElementById("reviewPhone").textContent =
+    quoteData.phone || "—";
+
+  document.getElementById("reviewEmail").textContent =
+    quoteData.email || "—";
+}
+
+
+document.getElementById("quoteForm").addEventListener("submit", function(event) {
+
+  event.preventDefault();
+
+  quoteSaveFields();
+
+  document.querySelectorAll(".quote-step").forEach(function(el) {
+    el.style.display = "none";
+  });
+
+  document.getElementById("quoteSuccess").style.display = "block";
+
+  document.querySelector(".quote-progress").style.display = "none";
+
+});
+
+</script>
+
+</form>
   </div>
 
 </section>
