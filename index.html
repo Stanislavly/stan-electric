@@ -1423,21 +1423,59 @@
 <div class="quote-step" data-step="4">
 
   <div class="quote-question">
-    When do you need service?
+    What day would you prefer?
   </div>
 
-  <div class="quote-options">
+  <div class="quote-field">
 
-    <button type="button" class="quote-option" data-field="timing" data-value="As soon as possible">
-      As soon as possible
+    <label for="quoteDate">
+      Preferred service date
+    </label>
+
+    <input
+      type="date"
+      id="quoteDate"
+      name="date"
+      required
+      style="
+        width:100%;
+        box-sizing:border-box;
+        padding:16px;
+        border:1px solid #d1d5db;
+        border-radius:10px;
+        font-size:17px;
+        font-family:inherit;
+        background:#fff;
+        cursor:pointer;
+      "
+    >
+
+    <p style="
+      margin-top:10px;
+      color:#6b7280;
+      font-size:14px;
+    ">
+      Select the day that works best for you. We will confirm the appointment with you.
+    </p>
+
+  </div>
+
+  <div class="quote-buttons">
+
+    <button
+      type="button"
+      class="quote-back"
+      onclick="quoteBack()"
+    >
+      Back
     </button>
 
-    <button type="button" class="quote-option" data-field="timing" data-value="This week">
-      This week
-    </button>
-
-    <button type="button" class="quote-option" data-field="timing" data-value="Flexible">
-      I'm flexible
+    <button
+      type="button"
+      class="quote-next"
+      onclick="quoteNext()"
+    >
+      Continue
     </button>
 
   </div>
@@ -1578,6 +1616,11 @@
     </div>
 
     <div class="quote-review-row">
+  <div class="quote-review-label">Preferred Service Date</div>
+  <div class="quote-review-value" id="reviewDate">—</div>
+</div>
+
+    <div class="quote-review-row">
       <div class="quote-review-label">Timing</div>
       <div class="quote-review-value" id="reviewTiming">—</div>
     </div>
@@ -1641,13 +1684,22 @@ const quoteData = {
   service: "",
   task: "",
   zip: "",
-  timing: "",
+  date: "",
   details: "",
   name: "",
   phone: "",
   email: ""
 };
 
+  const today = new Date();
+const todayString =
+  today.getFullYear() +
+  "-" +
+  String(today.getMonth() + 1).padStart(2, "0") +
+  "-" +
+  String(today.getDate()).padStart(2, "0");
+
+document.getElementById("quoteDate").min = todayString;
 
 function quoteShowStep(step) {
 
@@ -1690,6 +1742,9 @@ function quoteSaveFields() {
   quoteData.zip =
     document.getElementById("quoteZip").value.trim();
 
+  quoteData.date =
+    document.getElementById("quoteDate").value;
+
   quoteData.details =
     document.getElementById("quoteDetails").value.trim();
 
@@ -1717,7 +1772,12 @@ function quoteNext() {
     alert("Please enter your ZIP Code.");
     return;
   }
-
+  
+if (quoteCurrentStep === 4 && !quoteData.date) {
+  alert("Please select a preferred service date.");
+  return;
+}
+  
   if (quoteCurrentStep === 5 && !quoteData.details) {
     alert("Please tell us a little about your project.");
     return;
@@ -1798,6 +1858,17 @@ function quoteUpdateReview() {
 
   document.getElementById("reviewZip").textContent =
     quoteData.zip || "—";
+
+  const selectedDate = quoteData.date
+  ? new Date(quoteData.date + "T00:00:00").toLocaleDateString("en-US", {
+      weekday: "long",
+      month: "long",
+      day: "numeric",
+      year: "numeric"
+    })
+  : "—";
+
+document.getElementById("reviewDate").textContent = selectedDate;
 
   document.getElementById("reviewTiming").textContent =
     quoteData.timing || "—";
