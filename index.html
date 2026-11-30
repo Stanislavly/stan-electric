@@ -1621,6 +1621,11 @@
 </div>
 
     <div class="quote-review-row">
+  <div class="quote-review-label">Preferred Time</div>
+  <div class="quote-review-value" id="reviewTime">—</div>
+</div>
+
+    <div class="quote-review-row">
       <div class="quote-review-label">Timing</div>
       <div class="quote-review-value" id="reviewTiming">—</div>
     </div>
@@ -1869,6 +1874,9 @@ function quoteUpdateReview() {
   : "—";
 
 document.getElementById("reviewDate").textContent = selectedDate;
+
+  document.getElementById("reviewTime").textContent =
+  quoteData.time || "—";
 
   document.getElementById("reviewTiming").textContent =
     quoteData.timing || "—";
