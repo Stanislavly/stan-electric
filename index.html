@@ -1828,9 +1828,17 @@ function quoteNext() {
     return;
   }
   
-if (quoteCurrentStep === 4 && !quoteData.date) {
-  alert("Please select a preferred service date.");
-  return;
+if (quoteCurrentStep === 4) {
+
+  if (!quoteData.date) {
+    alert("Please select a preferred service date.");
+    return;
+  }
+
+  if (!quoteData.time) {
+    alert("Please select a preferred time.");
+    return;
+  }
 }
   
   if (quoteCurrentStep === 5 && !quoteData.details) {
