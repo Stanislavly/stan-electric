@@ -1423,92 +1423,101 @@
 <div class="quote-step" data-step="4">
 
   <div class="quote-question">
-    What day would you prefer?
+    Choose your service date and time
   </div>
 
-  <div class="quote-field">
+  <p style="
+    margin-top:10px;
+    color:#6b7280;
+    font-size:14px;
+  ">
+    Select an available 2-hour appointment. Your selected time will be reserved through our booking calendar.
+  </p>
 
-    <label for="quoteDate">
-      Preferred service date
-    </label>
+  <div
+    id="my-cal-inline-electrical-service-appointment"
+    style="
+      width:100%;
+      min-height:650px;
+      margin-top:24px;
+    "
+  ></div>
 
-    <input
-      type="date"
-      id="quoteDate"
-      name="date"
-      required
-      style="
-        width:100%;
-        box-sizing:border-box;
-        padding:16px;
-        border:1px solid #d1d5db;
-        border-radius:10px;
-        font-size:17px;
-        font-family:inherit;
-        background:#fff;
-        cursor:pointer;
-      "
-    >
+  <script type="text/javascript">
+    (function (C, A, L) {
+      let p = function (a, ar) {
+        a.q = [];
+        a.push = function (args) {
+          a.q.push(args);
+        };
+      };
 
-    <p style="
-      margin-top:10px;
-      color:#6b7280;
-      font-size:14px;
-    ">
-      Select the day that works best for you. We will confirm the appointment with you.
-    </p>
-<div class="quote-field" style="margin-top:24px;">
+      d = C.document;
+      C.Cal =
+        C.Cal ||
+        function () {
+          let cal = C.Cal;
+          let ar = arguments;
 
-  <label>
-    Preferred time
-  </label>
+          cal.q = cal.q || [];
 
-  <div class="quote-options">
+          p(cal, ar);
 
-    <button
-      type="button"
-      class="quote-option"
-      data-field="time"
-      data-value="8:00 AM – 10:00 AM">
-      8:00 AM – 10:00 AM
-    </button>
+          return cal;
+        };
 
-    <button
-      type="button"
-      class="quote-option"
-      data-field="time"
-      data-value="10:00 AM – 12:00 PM">
-      10:00 AM – 12:00 PM
-    </button>
+      C.Cal.q = C.Cal.q || [];
 
-    <button
-      type="button"
-      class="quote-option"
-      data-field="time"
-      data-value="12:00 PM – 2:00 PM">
-      12:00 PM – 2:00 PM
-    </button>
+      let s = d.createElement("script");
+      s.type = "text/javascript";
+      s.async = true;
+      s.src = A;
 
-    <button
-      type="button"
-      class="quote-option"
-      data-field="time"
-      data-value="2:00 PM – 4:00 PM">
-      2:00 PM – 4:00 PM
-    </button>
+      d.head.appendChild(s);
 
-    <button
-      type="button"
-      class="quote-option"
-      data-field="time"
-      data-value="4:00 PM – 6:00 PM">
-      4:00 PM – 6:00 PM
-    </button>
+      C.Cal("init", "electrical-service-appointment", {
+        origin: L
+      });
 
-  </div>
+      C.Cal.ns["electrical-service-appointment"](
+        "inline",
+        {
+          elementOrSelector:
+            "#my-cal-inline-electrical-service-appointment",
 
-</div>
-  </div>
+          calLink:
+            "stanislav-tatulich-0lbsp1/electrical-service-appointment",
+
+          config: {
+            layout: "month_view"
+          }
+        }
+      );
+
+
+C.Cal.ns["electrical-service-appointment"]("on", {
+  action: "bookingSuccessfulV2",
+
+  callback: function (e) {
+    const data = e.detail.data;
+
+    const bookingDate = data.startTime
+      ? new Date(data.startTime).toLocaleString("en-US", {
+          dateStyle: "full",
+          timeStyle: "short"
+        })
+      : "Date unavailable";
+
+    console.log("Stan Electric - Booking Successful");
+    console.log("Booking date:", bookingDate);
+    console.log("Booking status:", data.status);
+    console.log("Booking ID:", data.uid);
+  }
+});
+
+      
+    })(window, "https://app.cal.com/embed/embed.js", "https://app.cal.com");
+  </script>
 
   <div class="quote-buttons">
 
@@ -1531,8 +1540,7 @@
   </div>
 
 </div>
-
-
+  
 <!-- STEP 5 -->
 
 <div class="quote-step" data-step="5">
@@ -1824,16 +1832,7 @@ function quoteNext() {
   }
   
 if (quoteCurrentStep === 4) {
-
-  if (!quoteData.date) {
-    alert("Please select a preferred service date.");
-    return;
-  }
-
-  if (!quoteData.time) {
-    alert("Please select a preferred time.");
-    return;
-  }
+  return;
 }
   
   if (quoteCurrentStep === 5 && !quoteData.details) {
