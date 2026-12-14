@@ -1757,7 +1757,11 @@ const todayString =
   "-" +
   String(today.getDate()).padStart(2, "0");
 
-document.getElementById("quoteDate").min = todayString;
+const quoteDateInput = document.getElementById("quoteDate");
+
+if (quoteDateInput) {
+    quoteDateInput.min = todayString;
+}
 
 function quoteShowStep(step) {
 
