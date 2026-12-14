@@ -1475,22 +1475,27 @@
 
       d.head.appendChild(s);
 
-     
-C.Cal("init", {
-    origin: L
+      
+C.Cal("init", "electrical-service-appointment", {
+    origin: "https://app.cal.com"
 });
 
-C.Cal("inline", {
-    elementOrSelector: "#my-cal-inline-electrical-service-appointment",
+C.Cal.ns["electrical-service-appointment"](
+    "inline",
+    {
+        elementOrSelector:
+            "#my-cal-inline-electrical-service-appointment",
 
-    calLink: "stanislav-tatulich-0lbsp1/electrical-service-appointment",
+        calLink:
+            "stanislav-tatulich-0lbsp1/electrical-service-appointment",
 
-    config: {
-        layout: "month_view"
+        config: {
+            layout: "month_view"
+        }
     }
-});
+);
 
-C.Cal("on", {
+C.Cal.ns["electrical-service-appointment"]("on", {
     action: "bookingSuccessfulV2",
 
     callback: function(e) {
