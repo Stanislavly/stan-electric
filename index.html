@@ -1799,25 +1799,24 @@ function quoteShowStep(step) {
 }
 
 
+
 function quoteSaveFields() {
+    const fields = [
+        ["zip", "quoteZip"],
+        ["date", "quoteDate"],
+        ["details", "quoteDetails"],
+        ["name", "quoteName"],
+        ["phone", "quotePhone"],
+        ["email", "quoteEmail"]
+    ];
 
-  quoteData.zip =
-    document.getElementById("quoteZip").value.trim();
+    fields.forEach(function(field) {
+        const element = document.getElementById(field[1]);
 
-  quoteData.date =
-    document.getElementById("quoteDate").value;
-
-  quoteData.details =
-    document.getElementById("quoteDetails").value.trim();
-
-  quoteData.name =
-    document.getElementById("quoteName").value.trim();
-
-  quoteData.phone =
-    document.getElementById("quotePhone").value.trim();
-
-  quoteData.email =
-    document.getElementById("quoteEmail").value.trim();
+        if (element) {
+            quoteData[field[0]] = element.value.trim();
+        }
+    });
 }
 
 
