@@ -1475,44 +1475,32 @@
 
       d.head.appendChild(s);
 
-      C.Cal("init", "electrical-service-appointment", {
-        origin: L
-      });
+     
+C.Cal("init", {
+    origin: L
+});
 
-      C.Cal.ns["electrical-service-appointment"](
-        "inline",
-        {
-          elementOrSelector:
-            "#my-cal-inline-electrical-service-appointment",
+C.Cal("inline", {
+    elementOrSelector: "#my-cal-inline-electrical-service-appointment",
 
-          calLink:
-            "stanislav-tatulich-0lbsp1/electrical-service-appointment",
+    calLink: "stanislav-tatulich-0lbsp1/electrical-service-appointment",
 
-          config: {
-            layout: "month_view"
-          }
-        }
-      );
+    config: {
+        layout: "month_view"
+    }
+});
 
+C.Cal("on", {
+    action: "bookingSuccessfulV2",
 
-C.Cal.ns["electrical-service-appointment"]("on", {
-  action: "bookingSuccessfulV2",
+    callback: function(e) {
+        const data = e.detail.data;
 
-  callback: function (e) {
-    const data = e.detail.data;
-
-    const bookingDate = data.startTime
-      ? new Date(data.startTime).toLocaleString("en-US", {
-          dateStyle: "full",
-          timeStyle: "short"
-        })
-      : "Date unavailable";
-
-    console.log("Stan Electric - Booking Successful");
-    console.log("Booking date:", bookingDate);
-    console.log("Booking status:", data.status);
-    console.log("Booking ID:", data.uid);
-  }
+        console.log("Stan Electric - Booking Successful");
+        console.log("Booking date:", data.startTime);
+        console.log("Booking status:", data.status);
+        console.log("Booking ID:", data.uid);
+    }
 });
 
       
