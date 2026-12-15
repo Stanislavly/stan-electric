@@ -1792,20 +1792,20 @@ function quoteShowStep(step) {
 
 
 function quoteSaveFields() {
-    const fields = [
-        ["zip", "quoteZip"],
-        ["date", "quoteDate"],
-        ["details", "quoteDetails"],
-        ["name", "quoteName"],
-        ["phone", "quotePhone"],
-        ["email", "quoteEmail"]
-    ];
+    const fields = {
+        zip: "quoteZip",
+        date: "quoteDate",
+        details: "quoteDetails",
+        name: "quoteName",
+        phone: "quotePhone",
+        email: "quoteEmail"
+    };
 
-    fields.forEach(function(field) {
-        const element = document.getElementById(field[1]);
+    Object.entries(fields).forEach(([key, id]) => {
+        const element = document.getElementById(id);
 
         if (element) {
-            quoteData[field[0]] = element.value.trim();
+            quoteData[key] = element.value.trim();
         }
     });
 }
