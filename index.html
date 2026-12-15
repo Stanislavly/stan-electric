@@ -1443,73 +1443,72 @@
     "
   ></div>
 
-  <script type="text/javascript">
-    (function (C, A, L) {
-      let p = function (a, ar) {
-        a.q = [];
-        a.push = function (args) {
-          a.q.push(args);
-        };
+ 
+<script type="text/javascript">
+(function (C, A, L) {
+  let p = function (a, ar) {
+    a.q.push(ar);
+  };
+
+  let d = C.document;
+
+  C.Cal = C.Cal || function () {
+    let cal = C.Cal;
+    let ar = arguments;
+
+    if (!cal.loaded) {
+      cal.ns = {};
+      cal.q = cal.q || [];
+      d.head.appendChild(
+        d.createElement("script")
+      ).src = A;
+      cal.loaded = true;
+    }
+
+    if (ar[0] === L) {
+      const api = function () {
+        p(api, arguments);
       };
 
-      d = C.document;
-      C.Cal =
-        C.Cal ||
-        function () {
-          let cal = C.Cal;
-          let ar = arguments;
+      const namespace = ar[1];
+      api.q = api.q || [];
 
-          cal.q = cal.q || [];
+      if (typeof namespace === "string") {
+        cal.ns[namespace] = cal.ns[namespace] || api;
+        p(cal.ns[namespace], ar);
+        p(cal, ["initNamespace", namespace]);
+      } else {
+        p(cal, ar);
+      }
 
-          p(cal, ar);
-
-          return cal;
-        };
-
-      C.Cal.q = C.Cal.q || [];
-
-      let s = d.createElement("script");
-      s.type = "text/javascript";
-      s.async = true;
-      s.src = A;
-
-      d.head.appendChild(s);
-
-      
-
-C.Cal("init", {
-    origin: "https://app.cal.com"
-});
-
-C.Cal("inline", {
-    elementOrSelector:
-        "#my-cal-inline-electrical-service-appointment",
-
-    calLink:
-        "stanislav-tatulich-0lbsp1/electrical-service-appointment",
-
-    config: {
-        layout: "month_view"
+      return;
     }
+
+    p(cal, ar);
+  };
+})(window, "https://app.cal.com/embed/embed.js", "init");
+
+Cal("init", "electrical-service-appointment", {
+  origin: "https://app.cal.com"
 });
 
-
-C.Cal("on", {
-    action: "bookingSuccessfulV2",
-
-    callback: function(e) {
-        const data = e.detail.data;
-
-        console.log("Stan Electric - Booking Successful");
-        console.log("Booking date:", data.startTime);
-        console.log("Booking status:", data.status);
-        console.log("Booking ID:", data.uid);
-    }
+Cal.ns["electrical-service-appointment"]("inline", {
+  elementOrSelector: "#my-cal-inline-electrical-service-appointment",
+  calLink: "stanislav-tatulich-0lbsp1/electrical-service-appointment",
+  config: {
+    layout: "month_view"
+  }
 });
 
-      
-   })(window, "https://app.cal.com/embed/embed.js", "init");
-  </script>
+Cal.ns["electrical-service-appointment"]("on", {
+  action: "bookingSuccessful",
+  callback: function (e) {
+    console.log("Stan Electric - Booking Successful");
+    console.log("Booking data:", e.detail.data);
+  }
+});
+</script>
+
 
   <div class="quote-buttons">
 
