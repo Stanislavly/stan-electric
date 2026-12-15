@@ -1500,13 +1500,41 @@ Cal.ns["electrical-service-appointment"]("inline", {
   }
 });
 
+
 Cal.ns["electrical-service-appointment"]("on", {
-  action: "bookingSuccessful",
-  callback: function (e) {
-    console.log("Stan Electric - Booking Successful");
-    console.log("Booking data:", e.detail.data);
-  }
+    action: "bookingSuccessfulV2",
+
+    callback: function(e) {
+        const data = e.detail.data;
+
+        console.log("Stan Electric - Booking Successful");
+        console.log("Booking data:", data);
+
+        if (!data || !data.startTime) {
+            console.error("Booking date is missing");
+            return;
+        }
+
+        const bookingDate = new Date(data.startTime);
+
+        quoteData.date = new Intl.DateTimeFormat("en-CA", {
+            timeZone: "America/New_York",
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit"
+        }).format(bookingDate);
+
+        quoteData.time = new Intl.DateTimeFormat("en-US", {
+            timeZone: "America/New_York",
+            hour: "numeric",
+            minute: "2-digit"
+        }).format(bookingDate);
+
+        console.log("Saved date:", quoteData.date);
+        console.log("Saved time:", quoteData.time);
+    }
 });
+
 </script>
 
 
