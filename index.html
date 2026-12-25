@@ -64,10 +64,8 @@
     }
 
     .logo img {
-      width: 150px;
-      height: 55px;
-      object-fit: cover;
-      object-position: center;
+      width: 100px;
+      height: auto;
     }
 
     .nav-links {
@@ -384,14 +382,11 @@
     }
 
     .about-photo {
-      min-height: 420px;
-      background: #eee;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1;
+      object-fit: cover;
       border-radius: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #888;
-      text-align: center;
     }
 
     .about-text p {
@@ -938,10 +933,14 @@
 
   <div class="container about-grid">
 
-    <div class="about-photo">
-      STAN ELECTRIC<br>
-      Owner / Project Photo
-    </div>
+    <img
+      class="about-photo"
+      src="about.jpg"
+      width="1100"
+      height="1100"
+      loading="lazy"
+      alt="The owner of STAN ELECTRIC"
+    >
 
     <div>
 
@@ -1050,11 +1049,6 @@
       <p class="quote-description">
         Submit your project details and STAN ELECTRIC
         will contact you to discuss the next steps.
-      </p>
-
-      <p class="quote-description">
-        After we connect the SMS system, you will receive
-        an automatic confirmation by text message.
       </p>
 
     </div>
@@ -1675,7 +1669,7 @@
   <div class="quote-field">
 
     <label for="quoteEmail">
-      Email (for your calendar invitation)
+      Email *
     </label>
 
     <input
@@ -1683,6 +1677,7 @@
       id="quoteEmail"
       maxlength="200"
       name="email"
+      required
       placeholder="you@example.com"
     >
 
@@ -1740,8 +1735,12 @@
     Thank you. STAN ELECTRIC will contact you to discuss your project.
   </p>
 
-  <p id="quoteInvited" hidden>
-    We sent a calendar invitation to your email.
+  <p id="quoteEmailed" hidden>
+    We sent a confirmation to your email.
+  </p>
+
+  <p id="quoteTexted" hidden>
+    We'll text you a confirmation.
   </p>
 
   <div class="quote-review" id="quoteSuccessReview"></div>
@@ -1753,7 +1752,7 @@
 
 // The web app URL of the script in the google-script folder.
 // See google-script/README.md for how to get it.
-const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxW6S-fnlS7G01O83G48InPIWMFzA3Qu6Cqn_FzcGJgcEVnzjDF4EOA_s97p0Y1Es1C/exec";
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx_dyu4tFfIsvgA5lX0Chv4M8Uo8gIJci2KdNXoT2MPK-oKEN0kuB9BEisRraRy1s98/exec";
 
 const QUOTE_CALL_LINK = '<a href="tel:+14049367444">(404) 936-7444</a>';
 
@@ -1867,8 +1866,8 @@ function quoteStepProblem(step) {
       return "Please enter your phone number with area code.";
     }
 
-    if (quoteData.email && !/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/.test(quoteData.email)) {
-      return "Please check your email address.";
+    if (!/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/.test(quoteData.email)) {
+      return "Please enter a valid email address.";
     }
 
   }
@@ -1907,6 +1906,15 @@ function quoteBack() {
 }
 
 
+// The second click of a double-click would land on a button of the next step.
+document.getElementById("quoteForm").addEventListener("click", function(event) {
+  if (event.detail > 1 && event.target.closest(".quote-option, .quote-next, .quote-back")) {
+    event.preventDefault();
+    event.stopPropagation();
+  }
+}, true);
+
+
 document.querySelectorAll(".quote-option").forEach(function(button) {
 
   button.addEventListener("click", function() {
@@ -1928,6 +1936,8 @@ document.querySelectorAll(".quote-option").forEach(function(button) {
       if (!quoteCalendar.days) {
         quoteLoadCalendar();
       }
+    } else {
+      quoteShowStep(3);
     }
 
   });
@@ -2187,7 +2197,7 @@ function quoteShowSummary(id) {
     ["Project Details", quoteData.details],
     ["Name", quoteData.name],
     ["Phone", quoteData.phone],
-    ["Email", quoteData.email || "—"]
+    ["Email", quoteData.email]
   ];
 
   const summary = document.getElementById(id);
@@ -2265,7 +2275,8 @@ document.getElementById("quoteForm").addEventListener("submit", async function(e
   if (result.ok) {
     document.querySelector(".quote-progress").style.display = "none";
     document.querySelector(".quote-step.active").classList.remove("active");
-    document.getElementById("quoteInvited").hidden = !result.invited;
+    document.getElementById("quoteEmailed").hidden = !result.emailed;
+    document.getElementById("quoteTexted").hidden = !result.texted;
     quoteShowSummary("quoteSuccessReview");
     document.getElementById("quoteSuccess").style.display = "block";
     document.getElementById("quoteSuccessTitle").focus({ preventScroll: true });

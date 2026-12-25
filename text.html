@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Text a customer | STAN ELECTRIC</title>
+  <!-- The "Text customer" button in the booking email opens this page. It opens
+       Messages with the customer's number and a confirmation filled in. -->
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 24px 16px;
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.5;
+      background: #f6f6f4;
+      color: #111;
+    }
+
+    main {
+      max-width: 480px;
+      margin: 0 auto;
+      background: #fff;
+      border: 1px solid #e2e2e2;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    header {
+      padding: 28px;
+      background: #111;
+      color: #fff;
+    }
+
+    .brand {
+      font-size: 15px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    .brand span {
+      color: #e0b400;
+      font-size: 22px;
+    }
+
+    h1 {
+      margin-top: 28px;
+      font-size: 30px;
+      line-height: 1.15;
+      letter-spacing: -1px;
+    }
+
+    .content {
+      padding: 28px;
+    }
+
+    .label {
+      font-size: 13px;
+      color: #777;
+    }
+
+    #number {
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    #message {
+      margin: 6px 0 24px;
+      padding: 16px;
+      background: #f6f6f4;
+      border-radius: 10px;
+      overflow-wrap: anywhere;
+    }
+
+    #number + .label {
+      margin-top: 18px;
+    }
+
+    .button {
+      display: block;
+      width: 100%;
+      margin-top: 12px;
+      padding: 15px;
+      border: 1px solid #111;
+      border-radius: 7px;
+      background: #111;
+      color: #fff;
+      font: bold 16px Arial, Helvetica, sans-serif;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .secondary {
+      background: #fff;
+      border-color: #ccc;
+      color: #111;
+    }
+
+    [hidden] {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<main>
+  <header>
+    <p class="brand"><span aria-hidden="true">&#9889;&#65038;</span> STAN ELECTRIC</p>
+    <h1>Text customer</h1>
+  </header>
+
+  <div class="content" id="ready" hidden>
+    <p class="label">To</p>
+    <p id="number"></p>
+    <p class="label">Message</p>
+    <p id="message"></p>
+    <a class="button" id="open">Open Messages</a>
+    <button class="button secondary" id="copy" type="button">Copy message</button>
+  </div>
+
+  <div class="content" id="invalid">
+    <p>Open this page with the <strong>Text customer</strong> button in a booking email.</p>
+  </div>
+</main>
+
+<script>
+  // The next customer's link may open in this same tab.
+  window.addEventListener("hashchange", () => location.reload());
+
+  const details = new URLSearchParams(location.hash.slice(1));
+  const to = details.get("to") || "";
+  const text = details.get("text") || "";
+
+  if (/^\+1\d{10}$/.test(to) && text) {
+    // iPhones and Macs expect "&body=", other phones "?body=".
+    const separator = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent) ? "&" : "?";
+    document.getElementById("open").href =
+      "sms:" + to + separator + "body=" + encodeURIComponent(text);
+    document.getElementById("number").textContent =
+      to.replace(/^\+1(\d{3})(\d{3})(\d{4})$/, "($1) $2-$3");
+    document.getElementById("message").textContent = text;
+    document.getElementById("ready").hidden = false;
+    document.getElementById("invalid").hidden = true;
+  }
+
+  document.getElementById("copy").addEventListener("click", async (event) => {
+    const button = event.currentTarget;
+    try {
+      await navigator.clipboard.writeText(text);
+      button.textContent = "Copied";
+    } catch (error) {
+      button.textContent = "Couldn't copy. Press and hold the message instead.";
+    }
+  });
+</script>
+
+</body>
+</html>
