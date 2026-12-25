@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex">
-  <title>Text a customer | STAN ELECTRIC</title>
-  <!-- The "Text customer" button in the booking email opens this page. It opens
-       Messages with the customer's number and a confirmation filled in. -->
+  <title>Send a text | STAN ELECTRIC</title>
+  <!-- "Text customer" in the owner's booking email and "Text us" in the customer's
+       open this page. It opens Messages with the number and text filled in. -->
   <style>
     * {
       box-sizing: border-box;
@@ -38,15 +38,10 @@
       color: #fff;
     }
 
-    .brand {
-      font-size: 15px;
-      font-weight: bold;
-      letter-spacing: 2px;
-    }
-
-    .brand span {
-      color: #e0b400;
-      font-size: 22px;
+    header img {
+      display: block;
+      width: 150px;
+      height: auto;
     }
 
     h1 {
@@ -112,8 +107,8 @@
 
 <main>
   <header>
-    <p class="brand"><span aria-hidden="true">&#9889;&#65038;</span> STAN ELECTRIC</p>
-    <h1>Text customer</h1>
+    <img src="logo-light.png" width="500" height="214" alt="STAN ELECTRIC">
+    <h1 id="title">Send a text</h1>
   </header>
 
   <div class="content" id="ready" hidden>
@@ -126,7 +121,7 @@
   </div>
 
   <div class="content" id="invalid">
-    <p>Open this page with the <strong>Text customer</strong> button in a booking email.</p>
+    <p>Open this page with the text button in your booking email.</p>
   </div>
 </main>
 
@@ -146,6 +141,8 @@
     document.getElementById("number").textContent =
       to.replace(/^\+1(\d{3})(\d{3})(\d{4})$/, "($1) $2-$3");
     document.getElementById("message").textContent = text;
+    document.getElementById("title").textContent =
+      to === "+14049367444" ? "Text us" : "Text customer";
     document.getElementById("ready").hidden = false;
     document.getElementById("invalid").hidden = true;
   }
