@@ -2,13 +2,14 @@
  * The two emails for each booking, styled like the website: one to the owner and
  * one to the customer.
  *
- * Mail apps ignore most modern CSS, so these use tables and inline styles, and
- * no images, which many mail apps block until you allow them.
+ * Mail apps ignore most modern CSS, so these use tables and inline styles. The
+ * logo's description stands in for it in mail apps that block images.
  */
 
-// The page that opens Messages with the text filled in. Email apps such as Gmail
-// remove links that open Messages directly.
-const TEXT_PAGE_URL = "https://stanislavly.github.io/stan-electric/text.html";
+// The live website, which holds the logo and text.html. That page opens Messages
+// with the text filled in, because email apps such as Gmail remove links that
+// open Messages directly.
+const SITE_URL = "https://stanelectrician.com/";
 
 const BUSINESS_PHONE = "(404) 936-7444";
 
@@ -33,7 +34,7 @@ function notifyOwner(request, start, replaced) {
       heading: request.name,
       note: note,
       buttons: phone
-        ? emailButton("Text customer", textLink(phone, request, start), true)
+        ? emailButton("Text customer", ownerTextLink(phone, request, start), true)
           + emailButton("Call", "tel:" + phone, false)
         : "",
       rows: [
@@ -69,7 +70,8 @@ function notifyCustomer(request, start, replaced) {
       message: message,
       note: note,
       buttons: emailButton("Add to Google Calendar", calendarLink(request, start), true)
-        + emailButton("Call us", "tel:" + toUsNumber(BUSINESS_PHONE), false),
+        + emailButton("Call us", "tel:" + toUsNumber(BUSINESS_PHONE), false)
+        + emailButton("Text us", customerTextLink(request, start), false),
       rows: [
         ["Service", request.service],
         ["What you need done", request.task],
@@ -105,7 +107,7 @@ function emailPage(start, content) {
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;">
 
 <tr><td bgcolor="#111111" style="${EMAIL_FONT}padding:28px;border-radius:12px 12px 0 0;color:#ffffff;">
-<div style="font-size:15px;font-weight:bold;letter-spacing:2px;"><span style="color:#e0b400;font-size:22px;">&#9889;&#65038;</span> STAN ELECTRIC</div>
+<img src="${SITE_URL}logo-light.png" width="150" alt="STAN ELECTRIC" style="display:block;width:150px;height:auto;border:0;font-size:18px;font-weight:bold;letter-spacing:2px;color:#ffffff;">
 <div style="padding-top:36px;font-size:12px;font-weight:bold;letter-spacing:2px;color:#e0b400;">${escapeHtml(content.label)}</div>
 <div style="padding-top:8px;font-size:32px;line-height:36px;font-weight:bold;letter-spacing:-1px;">${escapeHtml(day)}</div>
 <div style="padding-top:8px;font-size:18px;line-height:26px;color:#cccccc;">${escapeHtml(hours)}</div>
@@ -144,14 +146,24 @@ function calendarLink(request, start) {
     + "&details=" + encodeURIComponent("Questions? Call or text " + BUSINESS_PHONE + ".");
 }
 
-/**
- * The number and text go after the #, which browsers don't send to the website.
- */
-function textLink(phone, request, start) {
+/** Lets the owner text the customer a confirmation. */
+function ownerTextLink(phone, request, start) {
   const firstName = friendlyName(request);
-  const text = (firstName ? "Hi " + firstName : "Hi") + ", this is STAN ELECTRIC. We received your request for "
-    + formatWhen(start) + ". Reply here with any questions.";
-  return TEXT_PAGE_URL + "#to=" + encodeURIComponent(phone) + "&text=" + encodeURIComponent(text);
+  return textLink(phone, (firstName ? "Hi " + firstName : "Hi")
+    + ", this is STAN ELECTRIC. We received your request for "
+    + formatWhen(start) + ". Reply here with any questions.");
+}
+
+/** Lets the customer text the business about the request. */
+function customerTextLink(request, start) {
+  const firstName = friendlyName(request);
+  return textLink(toUsNumber(BUSINESS_PHONE), (firstName ? "Hi, this is " + firstName : "Hi")
+    + ". I have a question about my request for " + formatWhen(start) + ": ");
+}
+
+/** The number and text go after the #, which browsers don't send to the website. */
+function textLink(phone, text) {
+  return SITE_URL + "text.html#to=" + encodeURIComponent(phone) + "&text=" + encodeURIComponent(text);
 }
 
 function emailButton(label, link, primary) {

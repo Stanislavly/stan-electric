@@ -33,6 +33,9 @@ Make one test booking on the website. Check that it appears in your calendar and
 that the "New booking" email and the customer's email arrive, then delete it. If
 there are no emails, check that you added `Email.gs`.
 
+If the website moves to another address, change `SITE_URL` in `Email.gs`. The
+emails load the logo and the texting page from there.
+
 Customers aren't guests of the calendar event, so Google doesn't tell them if you
 move or delete it. Text or call them about any change.
 
@@ -80,11 +83,14 @@ script is older than this feature, [update it](#updating-the-script) first.
 
 The button appears when the customer gives a US phone number. It opens
 `text.html` on the live website, so until you publish that file the button shows
-a "page not found" error. To change the message, edit `textLink` in `Email.gs`.
+a "page not found" error. To change the message, edit
+`ownerTextLink` in `Email.gs`.
 
 ## Updating the script
 
-Update the script before you publish website changes that depend on it.
+Update the script before you publish website changes that depend on it. If the
+script needs new website files, such as the emails' `logo-light.png`, publish the
+website first.
 
 1. Open your existing project at <https://script.google.com>.
 2. Replace the contents of `Code.gs`, `Email.gs` and `Instagram.gs` with this

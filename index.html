@@ -148,25 +148,72 @@
     }
 
     .hero-card {
-      min-height: 370px;
+      min-height: 430px;
       background: #111;
       color: #fff;
       border-radius: 15px;
-      padding: 35px;
+      padding: 0 35px 35px;
       display: flex;
       flex-direction: column;
-      justify-content: flex-end;
+      justify-content: space-between;
+      overflow: hidden;
     }
 
-    .hero-card .bolt {
-      color: #e0b400;
-      font-size: 90px;
-      line-height: 1;
-      margin-bottom: auto;
+    .lamp {
+      display: block;
+      width: calc(100% + 70px);
+      max-height: 290px;
+      margin: 0 -35px;
+    }
+
+    .lamp-light,
+    .lamp-bulb-on {
+      transition: opacity .25s;
+    }
+
+    .hero-card.off .lamp-light,
+    .hero-card.off .lamp-bulb-on {
+      opacity: 0;
+    }
+
+    .hero-card-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .light-switch {
+      flex: none;
+      width: 62px;
+      height: 94px;
+      padding: 14px 15px;
+      border: 0;
+      border-radius: 9px;
+      background: #f6f6f4;
+      cursor: pointer;
+    }
+
+    .light-switch:focus-visible {
+      outline: 3px solid #e0b400;
+      outline-offset: 3px;
+    }
+
+    .light-switch span {
+      display: block;
+      height: 100%;
+      border: 1px solid #c9c9c4;
+      border-radius: 5px;
+      background: linear-gradient(#fff 50%, #dcdcd7 50%);
+    }
+
+    .hero-card.off .light-switch span {
+      background: linear-gradient(#dcdcd7 50%, #fff 50%);
     }
 
     .hero-card h2 {
       font-size: 28px;
+      line-height: 1.2;
       margin-bottom: 10px;
     }
 
@@ -280,14 +327,16 @@
 
     /* INSTAGRAM */
 
-    .instagram-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: end;
-      gap: 30px;
+    .instagram-layout {
+      display: grid;
+      grid-template-columns: 1fr minmax(0, 540px);
+      gap: 60px;
+      align-items: center;
     }
 
     .instagram-button {
+      display: inline-block;
+      margin-top: 30px;
       background: #111;
       color: #fff;
       padding: 13px 20px;
@@ -296,30 +345,24 @@
       white-space: nowrap;
     }
 
-    .instagram-grid {
+    /* Instagram's embed.js replaces this link with the live profile and posts. */
+    .instagram-feed a {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 15px;
-      margin-top: 40px;
+      place-items: center;
+      min-height: 420px;
+      padding: 30px;
+      background: #f6f6f4;
+      border: 1px solid #e2e2e2;
+      border-radius: 12px;
+      font-weight: 700;
+      text-align: center;
     }
 
-    .instagram-card {
-      display: block;
-      aspect-ratio: 1;
-      background: #f0f0ee;
-      border-radius: 10px;
-      overflow: hidden;
-    }
-
-    .instagram-grid[hidden] {
-      display: none;
-    }
-
-    .instagram-card img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+    .instagram-feed iframe {
+      min-width: 0 !important;
+      margin: 0 !important;
+      border: 1px solid #e2e2e2 !important;
+      border-radius: 12px !important;
     }
 
     /* REVIEWS */
@@ -605,10 +648,6 @@
         grid-template-columns: 1fr;
       }
 
-      .instagram-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
       .hero {
         padding: 75px 0;
       }
@@ -617,9 +656,9 @@
         padding: 70px 0;
       }
 
-      .instagram-header {
-        align-items: start;
-        flex-direction: column;
+      .instagram-layout {
+        grid-template-columns: minmax(0, 540px);
+        gap: 40px;
       }
 
       .contact-grid,
@@ -728,16 +767,47 @@
 
     </div>
 
-    <div class="hero-card">
+    <div class="hero-card" id="heroCard">
 
-      <div class="bolt">ϟ</div>
+      <svg class="lamp" viewBox="0 0 480 290" aria-hidden="true">
+        <defs>
+          <linearGradient id="lampLight" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffd84d" stop-opacity=".6"/>
+            <stop offset="1" stop-color="#ffd84d" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path class="lamp-light" d="M172 142H308L470 290H10Z" fill="url(#lampLight)"/>
+        <path d="M240 0V62" stroke="#777" stroke-width="4"/>
+        <circle cx="240" cy="142" r="21" fill="#4a4a4a"/>
+        <circle class="lamp-bulb-on" cx="240" cy="142" r="21" fill="#fff3bf"/>
+        <rect x="226" y="54" width="28" height="22" rx="5" fill="#b89300"/>
+        <path d="M162 142C162 98 196 72 240 72S318 98 318 142Z" fill="#e0b400"/>
+      </svg>
 
-      <h2>STAN ELECTRIC</h2>
+      <div class="hero-card-bottom">
 
-      <p>
-        Cumming · Alpharetta · Johns Creek · Suwanee ·
-        Buford · Roswell · North Atlanta
-      </p>
+        <div>
+
+          <h2>STAN ELECTRIC</h2>
+
+          <p>
+            Cumming · Alpharetta · Johns Creek · Suwanee ·
+            Buford · Roswell · North Atlanta
+          </p>
+
+        </div>
+
+        <button
+          type="button"
+          class="light-switch"
+          id="lightSwitch"
+          role="switch"
+          aria-checked="true"
+          aria-label="Lamp">
+          <span></span>
+        </button>
+
+      </div>
 
     </div>
 
@@ -859,7 +929,7 @@
 
   <div class="container">
 
-    <div class="instagram-header">
+    <div class="instagram-layout">
 
       <div>
 
@@ -875,19 +945,29 @@
           See recent projects and electrical work from STAN ELECTRIC.
         </p>
 
+        <a
+          href="https://www.instagram.com/stan.electric.ga/"
+          target="_blank"
+          rel="noopener"
+          class="instagram-button">
+          @stan.electric.ga
+        </a>
+
       </div>
 
-      <a
-        href="https://www.instagram.com/stan.electric.ga/"
-        target="_blank"
-        class="instagram-button">
-        @stan.electric.ga
-      </a>
+      <div class="instagram-feed">
+        <blockquote
+          class="instagram-media"
+          data-instgrm-permalink="https://www.instagram.com/stan.electric.ga/"
+          data-instgrm-version="14"
+          style="width: 100%;">
+          <a href="https://www.instagram.com/stan.electric.ga/" target="_blank" rel="noopener">
+            View our latest work on Instagram
+          </a>
+        </blockquote>
+      </div>
 
     </div>
-
-
-    <div class="instagram-grid" id="instagramGrid" hidden></div>
 
   </div>
 
@@ -2364,53 +2444,14 @@ document.getElementById("quoteForm").addEventListener("submit", async function(e
 
 
 <script>
-async function loadInstagramPosts() {
-
-  if (!GOOGLE_SCRIPT_URL) return;
-
-  try {
-
-    const response = await fetch(GOOGLE_SCRIPT_URL + "?feed=instagram");
-    const result = await response.json();
-    if (!result.ok) throw new Error(result.code);
-
-    const grid = document.getElementById("instagramGrid");
-
-    result.posts.forEach(function(post) {
-
-      const date = new Date(post.date).toLocaleDateString("en-US", {
-        month: "long",
-        day: "numeric",
-        year: "numeric"
-      });
-
-      const link = document.createElement("a");
-      link.className = "instagram-card";
-      link.href = post.link;
-      link.target = "_blank";
-      link.rel = "noopener";
-
-      const image = document.createElement("img");
-      image.src = post.image;
-      image.alt = "Instagram post from " + date;
-      image.loading = "lazy";
-
-      link.appendChild(image);
-      grid.appendChild(link);
-
-    });
-
-    grid.hidden = result.posts.length === 0;
-
-  } catch (error) {
-    // The section still shows the link to the Instagram profile.
-    console.error("Instagram error:", error);
-  }
-
-}
-
-loadInstagramPosts();
+document.getElementById("lightSwitch").addEventListener("click", function() {
+  const off = document.getElementById("heroCard").classList.toggle("off");
+  this.setAttribute("aria-checked", String(!off));
+});
 </script>
+
+
+<script async src="https://www.instagram.com/embed.js"></script>
 
 
 <script>
