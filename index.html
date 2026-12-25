@@ -306,15 +306,22 @@
     }
 
     .instagram-card {
+      display: block;
       aspect-ratio: 1;
       background: #f0f0ee;
       border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #888;
-      text-align: center;
-      padding: 20px;
+      overflow: hidden;
+    }
+
+    .instagram-grid[hidden] {
+      display: none;
+    }
+
+    .instagram-card img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
     /* REVIEWS */
@@ -328,6 +335,10 @@
       grid-template-columns: repeat(3, 1fr);
       gap: 18px;
       margin-top: 45px;
+    }
+
+    .reviews-grid[hidden] {
+      display: none;
     }
 
     .review {
@@ -881,25 +892,7 @@
     </div>
 
 
-    <div class="instagram-grid">
-
-      <div class="instagram-card">
-        Instagram Post
-      </div>
-
-      <div class="instagram-card">
-        Instagram Post
-      </div>
-
-      <div class="instagram-card">
-        Instagram Post
-      </div>
-
-      <div class="instagram-card">
-        Instagram Post
-      </div>
-
-    </div>
+    <div class="instagram-grid" id="instagramGrid" hidden></div>
 
   </div>
 
@@ -920,34 +913,12 @@
       What Customers Say
     </h2>
 
-    <p class="section-description">
-      Real customer reviews will appear here automatically
-      after we connect Google Business Profile.
+    <p class="section-description" id="reviewsSummary">
+      See what homeowners say about STAN ELECTRIC on Google.
     </p>
 
 
-    <div class="reviews-grid">
-
-      <div class="review">
-        <div class="stars">★★★★★</div>
-        <p>Google review will appear here.</p>
-        <div class="review-author">Customer</div>
-      </div>
-
-      <div class="review">
-        <div class="stars">★★★★★</div>
-        <p>Google review will appear here.</p>
-        <div class="review-author">Customer</div>
-      </div>
-
-      <div class="review">
-        <div class="stars">★★★★★</div>
-        <p>Google review will appear here.</p>
-        <div class="review-author">Customer</div>
-      </div>
-
-    </div>
-
+    <div class="reviews-grid" hidden></div>
 
     <a
       href="https://g.page/r/CZJgxCTlBTC-EBM/review"
@@ -1044,7 +1015,8 @@
 
 <div class="map">
   <iframe
-    src="https://www.google.com/maps?q=Cumming%2C%20GA&output=embed"
+    src="https://www.google.com/maps?cid=13704460147810918546&z=10&output=embed"
+    title="STAN ELECTRIC on Google Maps"
     width="100%"
     height="390"
     style="border:0; border-radius:14px;"
@@ -1088,7 +1060,7 @@
     </div>
 
 
-<form class="quote-form" id="quoteForm">
+<form class="quote-form" id="quoteForm" novalidate>
 
 <style>
 .quote-step {
@@ -1238,6 +1210,135 @@
 
 .quote-review-value {
   font-weight: 600;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.quote-calendar {
+  margin-top: 24px;
+}
+
+.quote-calendar-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+
+.quote-month-button {
+  width: 40px;
+  height: 40px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  background: #fff;
+  color: #111827;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.quote-month-button:disabled {
+  opacity: .35;
+  cursor: default;
+}
+
+.quote-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  text-align: center;
+}
+
+.quote-weekday {
+  font-size: 12px;
+  font-weight: 600;
+  color: #6b7280;
+}
+
+.quote-day,
+.quote-time {
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  background: #fff;
+  color: #111827;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.quote-day {
+  min-width: 0;
+  height: 42px;
+  padding: 0;
+}
+
+.quote-day:disabled {
+  border-color: transparent;
+  background: transparent;
+  color: #9ca3af;
+  font-weight: 400;
+  cursor: default;
+}
+
+.quote-day:not(:disabled):hover,
+.quote-time:hover {
+  border-color: #111827;
+}
+
+.quote-day.selected,
+.quote-time.selected {
+  border-color: #111827;
+  background: #111827;
+  color: #fff;
+}
+
+.quote-times-title {
+  margin: 22px 0 10px;
+  font-weight: 600;
+}
+
+.quote-times {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.quote-time {
+  padding: 13px 8px;
+}
+
+.quote-message {
+  margin-top: 18px;
+  font-size: 15px;
+}
+
+.quote-message.error {
+  color: #b91c1c;
+}
+
+.quote-message a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.quote-message button {
+  border: none;
+  background: none;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.quote-next:disabled,
+.quote-back:disabled {
+  opacity: .5;
+  cursor: default;
 }
 
 .quote-success {
@@ -1251,8 +1352,18 @@
   margin-bottom: 10px;
 }
 
+.quote-success h3:focus {
+  outline: none;
+}
+
+.quote-success .quote-review {
+  margin-top: 24px;
+  text-align: left;
+}
+
 @media (max-width: 600px) {
-  .quote-options {
+  .quote-options,
+  .quote-times {
     grid-template-columns: 1fr;
   }
 
@@ -1431,111 +1542,32 @@
     color:#6b7280;
     font-size:14px;
   ">
-    Select an available 2-hour appointment. Your selected time will be reserved through our booking calendar.
+    Select an available 2-hour appointment. Your time is reserved when you submit your request.
   </p>
 
-  <div
-    id="my-cal-inline-electrical-service-appointment"
-    style="
-      width:100%;
-      min-height:650px;
-      margin-top:24px;
-    "
-  ></div>
+  <div class="quote-message" id="quoteCalendarMessage" role="status"></div>
 
- 
-<script type="text/javascript">
-(function (C, A, L) {
-  let p = function (a, ar) {
-    a.q.push(ar);
-  };
+  <div class="quote-calendar" id="quoteCalendar" hidden>
 
-  let d = C.document;
+    <div class="quote-calendar-top">
+      <button type="button" class="quote-month-button" id="quotePrevMonth" aria-label="Previous month">
+        ‹
+      </button>
 
-  C.Cal = C.Cal || function () {
-    let cal = C.Cal;
-    let ar = arguments;
+      <span id="quoteMonthName" aria-live="polite"></span>
 
-    if (!cal.loaded) {
-      cal.ns = {};
-      cal.q = cal.q || [];
-      d.head.appendChild(
-        d.createElement("script")
-      ).src = A;
-      cal.loaded = true;
-    }
+      <button type="button" class="quote-month-button" id="quoteNextMonth" aria-label="Next month">
+        ›
+      </button>
+    </div>
 
-    if (ar[0] === L) {
-      const api = function () {
-        p(api, arguments);
-      };
+    <div class="quote-days" id="quoteDays"></div>
 
-      const namespace = ar[1];
-      api.q = api.q || [];
+    <div class="quote-times-title" id="quoteTimesTitle" aria-live="polite"></div>
 
-      if (typeof namespace === "string") {
-        cal.ns[namespace] = cal.ns[namespace] || api;
-        p(cal.ns[namespace], ar);
-        p(cal, ["initNamespace", namespace]);
-      } else {
-        p(cal, ar);
-      }
+    <div class="quote-times" id="quoteTimes"></div>
 
-      return;
-    }
-
-    p(cal, ar);
-  };
-})(window, "https://app.cal.com/embed/embed.js", "init");
-
-Cal("init", "electrical-service-appointment", {
-  origin: "https://app.cal.com"
-});
-
-Cal.ns["electrical-service-appointment"]("inline", {
-  elementOrSelector: "#my-cal-inline-electrical-service-appointment",
-  calLink: "stanislav-tatulich-0lbsp1/electrical-service-appointment",
-  config: {
-    layout: "month_view"
-  }
-});
-
-
-Cal.ns["electrical-service-appointment"]("on", {
-    action: "bookingSuccessfulV2",
-
-    callback: function(e) {
-        const data = e.detail.data;
-
-        console.log("Stan Electric - Booking Successful");
-        console.log("Booking data:", data);
-
-        if (!data || !data.startTime) {
-            console.error("Booking date is missing");
-            return;
-        }
-
-        const bookingDate = new Date(data.startTime);
-
-        quoteData.date = new Intl.DateTimeFormat("en-CA", {
-            timeZone: "America/New_York",
-            year: "numeric",
-            month: "2-digit",
-            day: "2-digit"
-        }).format(bookingDate);
-
-        quoteData.time = new Intl.DateTimeFormat("en-US", {
-            timeZone: "America/New_York",
-            hour: "numeric",
-            minute: "2-digit"
-        }).format(bookingDate);
-
-        console.log("Saved date:", quoteData.date);
-        console.log("Saved time:", quoteData.time);
-    }
-});
-
-</script>
+  </div>
 
 
   <div class="quote-buttons">
@@ -1576,6 +1608,7 @@ Cal.ns["electrical-service-appointment"]("on", {
 
     <textarea
       id="quoteDetails"
+      maxlength="3000"
       name="details"
       placeholder="Describe what you need help with..."
     ></textarea>
@@ -1614,6 +1647,7 @@ Cal.ns["electrical-service-appointment"]("on", {
     <input
       type="text"
       id="quoteName"
+      maxlength="100"
       name="name"
       required
       placeholder="Your name"
@@ -1630,6 +1664,7 @@ Cal.ns["electrical-service-appointment"]("on", {
     <input
       type="tel"
       id="quotePhone"
+      maxlength="40"
       name="phone"
       required
       placeholder="(404) 555-1234"
@@ -1640,12 +1675,13 @@ Cal.ns["electrical-service-appointment"]("on", {
   <div class="quote-field">
 
     <label for="quoteEmail">
-      Email
+      Email (for your calendar invitation)
     </label>
 
     <input
       type="email"
       id="quoteEmail"
+      maxlength="200"
       name="email"
       placeholder="you@example.com"
     >
@@ -1675,54 +1711,9 @@ Cal.ns["electrical-service-appointment"]("on", {
     Review your request
   </div>
 
-  <div class="quote-review">
+  <div class="quote-review" id="quoteReview"></div>
 
-    <div class="quote-review-row">
-      <div class="quote-review-label">Service</div>
-      <div class="quote-review-value" id="reviewService">—</div>
-    </div>
-
-    <div class="quote-review-row">
-      <div class="quote-review-label">What you need done</div>
-      <div class="quote-review-value" id="reviewTask">—</div>
-    </div>
-
-    <div class="quote-review-row">
-      <div class="quote-review-label">ZIP Code</div>
-      <div class="quote-review-value" id="reviewZip">—</div>
-    </div>
-
-    <div class="quote-review-row">
-  <div class="quote-review-label">Preferred Service Date</div>
-  <div class="quote-review-value" id="reviewDate">—</div>
-</div>
-
-    <div class="quote-review-row">
-  <div class="quote-review-label">Preferred Time</div>
-  <div class="quote-review-value" id="reviewTime">—</div>
-</div>
-
-    <div class="quote-review-row">
-      <div class="quote-review-label">Project Details</div>
-      <div class="quote-review-value" id="reviewDetails">—</div>
-    </div>
-
-    <div class="quote-review-row">
-      <div class="quote-review-label">Name</div>
-      <div class="quote-review-value" id="reviewName">—</div>
-    </div>
-
-    <div class="quote-review-row">
-      <div class="quote-review-label">Phone</div>
-      <div class="quote-review-value" id="reviewPhone">—</div>
-    </div>
-
-    <div class="quote-review-row">
-      <div class="quote-review-label">Email</div>
-      <div class="quote-review-value" id="reviewEmail">—</div>
-    </div>
-
-  </div>
+  <div class="quote-message error" id="quoteSubmitMessage" role="alert"></div>
 
   <div class="quote-buttons">
 
@@ -1730,7 +1721,7 @@ Cal.ns["electrical-service-appointment"]("on", {
       Back
     </button>
 
-    <button type="submit" class="quote-next">
+    <button type="submit" class="quote-next" id="quoteSubmitButton">
       Submit Request
     </button>
 
@@ -1743,16 +1734,28 @@ Cal.ns["electrical-service-appointment"]("on", {
 
 <div class="quote-success" id="quoteSuccess">
 
-  <h3>Request received</h3>
+  <h3 id="quoteSuccessTitle" tabindex="-1">Request received</h3>
 
   <p>
     Thank you. STAN ELECTRIC will contact you to discuss your project.
   </p>
 
+  <p id="quoteInvited" hidden>
+    We sent a calendar invitation to your email.
+  </p>
+
+  <div class="quote-review" id="quoteSuccessReview"></div>
+
 </div>
 
 
 <script>
+
+// The web app URL of the script in the google-script folder.
+// See google-script/README.md for how to get it.
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxW6S-fnlS7G01O83G48InPIWMFzA3Qu6Cqn_FzcGJgcEVnzjDF4EOA_s97p0Y1Es1C/exec";
+
+const QUOTE_CALL_LINK = '<a href="tel:+14049367444">(404) 936-7444</a>';
 
 let quoteCurrentStep = 1;
 const quoteTotalSteps = 7;
@@ -1761,40 +1764,29 @@ const quoteData = {
   service: "",
   task: "",
   zip: "",
-  date: "",
+  start: "",
   details: "",
   name: "",
   phone: "",
   email: ""
 };
 
-  const today = new Date();
-const todayString =
-  today.getFullYear() +
-  "-" +
-  String(today.getMonth() + 1).padStart(2, "0") +
-  "-" +
-  String(today.getDate()).padStart(2, "0");
+// Sent with every attempt, so pressing Submit again never books twice.
+const quoteRequestId = Array.from(
+  crypto.getRandomValues(new Uint8Array(16)),
+  byte => byte.toString(16).padStart(2, "0")
+).join("");
 
-const quoteDateInput = document.getElementById("quoteDate");
 
-if (quoteDateInput) {
-    quoteDateInput.min = todayString;
-}
+/* STEPS */
 
 function quoteShowStep(step) {
 
+  quoteCurrentStep = step;
+
   document.querySelectorAll(".quote-step").forEach(function(el) {
-    el.classList.remove("active");
+    el.classList.toggle("active", el.dataset.step === String(step));
   });
-
-  const current = document.querySelector(
-    '.quote-step[data-step="' + step + '"]'
-  );
-
-  if (current) {
-    current.classList.add("active");
-  }
 
   const percent = Math.round((step / quoteTotalSteps) * 100);
 
@@ -1807,35 +1799,82 @@ function quoteShowStep(step) {
   document.getElementById("quoteProgressFill").style.width =
     percent + "%";
 
+  quoteScrollToTop();
+
+  if (step === 4 && !quoteCalendar.days) {
+    quoteLoadCalendar();
+  }
+
+  if (step === 7) {
+    document.getElementById("quoteSubmitMessage").textContent = "";
+    quoteShowSummary("quoteReview");
+  }
+
+}
+
+
+function quoteScrollToTop() {
   window.scrollTo({
     top: document.getElementById("quoteForm").offsetTop - 80,
     behavior: "smooth"
   });
-
-  if (step === 7) {
-    quoteUpdateReview();
-  }
 }
 
 
-
 function quoteSaveFields() {
-    const fields = {
-        zip: "quoteZip",
-        date: "quoteDate",
-        details: "quoteDetails",
-        name: "quoteName",
-        phone: "quotePhone",
-        email: "quoteEmail"
-    };
 
-    Object.entries(fields).forEach(([key, id]) => {
-        const element = document.getElementById(id);
+  const fields = {
+    zip: "quoteZip",
+    details: "quoteDetails",
+    name: "quoteName",
+    phone: "quotePhone",
+    email: "quoteEmail"
+  };
 
-        if (element) {
-            quoteData[key] = element.value.trim();
-        }
-    });
+  Object.entries(fields).forEach(([key, id]) => {
+    quoteData[key] = document.getElementById(id).value.trim();
+  });
+
+}
+
+
+// Returns what is missing on a step, or "" if the step is complete.
+function quoteStepProblem(step) {
+
+  if (step === 2 && !quoteData.task) {
+    return "Please select an option.";
+  }
+
+  if (step === 3 && !/^\d{5}$/.test(quoteData.zip)) {
+    return "Please enter your 5-digit ZIP Code.";
+  }
+
+  if (step === 4 && !quoteData.start) {
+    return "Please choose a date and time.";
+  }
+
+  if (step === 5 && !quoteData.details) {
+    return "Please tell us a little about your project.";
+  }
+
+  if (step === 6) {
+
+    if (!quoteData.name) {
+      return "Please enter your name.";
+    }
+
+    if (quoteData.phone.replace(/\D/g, "").length < 10) {
+      return "Please enter your phone number with area code.";
+    }
+
+    if (quoteData.email && !/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/.test(quoteData.email)) {
+      return "Please check your email address.";
+    }
+
+  }
+
+  return "";
+
 }
 
 
@@ -1843,38 +1882,17 @@ function quoteNext() {
 
   quoteSaveFields();
 
-  if (quoteCurrentStep === 2 && !quoteData.task) {
-    alert("Please select an option.");
+  const problem = quoteStepProblem(quoteCurrentStep);
+
+  if (problem) {
+    alert(problem);
     return;
-  }
-
-  if (quoteCurrentStep === 3 && !quoteData.zip) {
-    alert("Please enter your ZIP Code.");
-    return;
-  }
-  
-  if (quoteCurrentStep === 5 && !quoteData.details) {
-    alert("Please tell us a little about your project.");
-    return;
-  }
-
-  if (quoteCurrentStep === 6) {
-
-    if (!quoteData.name) {
-      alert("Please enter your name.");
-      return;
-    }
-
-    if (!quoteData.phone) {
-      alert("Please enter your phone number.");
-      return;
-    }
   }
 
   if (quoteCurrentStep < quoteTotalSteps) {
-    quoteCurrentStep++;
-    quoteShowStep(quoteCurrentStep);
+    quoteShowStep(quoteCurrentStep + 1);
   }
+
 }
 
 
@@ -1883,9 +1901,9 @@ function quoteBack() {
   quoteSaveFields();
 
   if (quoteCurrentStep > 1) {
-    quoteCurrentStep--;
-    quoteShowStep(quoteCurrentStep);
+    quoteShowStep(quoteCurrentStep - 1);
   }
+
 }
 
 
@@ -1894,21 +1912,22 @@ document.querySelectorAll(".quote-option").forEach(function(button) {
   button.addEventListener("click", function() {
 
     const field = button.dataset.field;
-    const value = button.dataset.value;
 
     document
       .querySelectorAll('.quote-option[data-field="' + field + '"]')
       .forEach(function(item) {
-        item.classList.remove("selected");
+        item.classList.toggle("selected", item === button);
       });
 
-    button.classList.add("selected");
-
-    quoteData[field] = value;
+    quoteData[field] = button.dataset.value;
 
     if (quoteCurrentStep === 1) {
-      quoteCurrentStep = 2;
       quoteShowStep(2);
+
+      // Load the calendar early so it is ready by step 4.
+      if (!quoteCalendar.days) {
+        quoteLoadCalendar();
+      }
     }
 
   });
@@ -1916,60 +1935,354 @@ document.querySelectorAll(".quote-option").forEach(function(button) {
 });
 
 
-function quoteUpdateReview() {
+/* CALENDAR */
 
-  quoteSaveFields();
+const quoteCalendar = {
+  loading: false,
+  days: null,        // Free start times by day: { "2027-01-08": ["2027-01-08T13:00:00.000Z"] }
+  timeZone: "",
+  minutes: 0,
+  month: "",         // The month on screen, such as "2027-01"
+  day: ""            // The day whose times are on screen
+};
 
-  document.getElementById("reviewService").textContent =
-    quoteData.service || "—";
 
-  document.getElementById("reviewTask").textContent =
-    quoteData.task || "—";
+async function quoteCallApi(options) {
 
-  document.getElementById("reviewZip").textContent =
-    quoteData.zip || "—";
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 45000);
 
-  const selectedDate = quoteData.date
-  ? new Date(quoteData.date + "T00:00:00").toLocaleDateString("en-US", {
-      weekday: "long",
-      month: "long",
-      day: "numeric",
-      year: "numeric"
-    })
-  : "—";
+  try {
+    const response = await fetch(GOOGLE_SCRIPT_URL, {
+      ...options,
+      signal: controller.signal
+    });
+    return await response.json();
+  } finally {
+    clearTimeout(timer);
+  }
 
-document.getElementById("reviewDate").textContent = selectedDate;
-
-  document.getElementById("reviewTime").textContent =
-  quoteData.time || "—";
-
-  document.getElementById("reviewDetails").textContent =
-    quoteData.details || "—";
-
-  document.getElementById("reviewName").textContent =
-    quoteData.name || "—";
-
-  document.getElementById("reviewPhone").textContent =
-    quoteData.phone || "—";
-
-  document.getElementById("reviewEmail").textContent =
-    quoteData.email || "—";
 }
 
 
-document.getElementById("quoteForm").addEventListener("submit", function(event) {
+function quoteCalendarMessage(html, isError) {
+  const message = document.getElementById("quoteCalendarMessage");
+  message.innerHTML = html;
+  message.classList.toggle("error", Boolean(isError));
+}
+
+
+async function quoteLoadCalendar(notice) {
+
+  if (quoteCalendar.loading) return;
+
+  quoteCalendar.loading = true;
+  quoteCalendar.days = null;
+  document.getElementById("quoteCalendar").hidden = true;
+  quoteCalendarMessage((notice || "") + " Loading available times…", notice);
+
+  try {
+
+    if (!GOOGLE_SCRIPT_URL) throw new Error("GOOGLE_SCRIPT_URL is not set");
+
+    const result = await quoteCallApi({ cache: "no-store" });
+    if (!result.ok) throw new Error(result.code);
+
+    quoteCalendar.timeZone = result.timeZone;
+    quoteCalendar.minutes = result.appointmentMinutes;
+    quoteCalendar.days = {};
+
+    result.slots.forEach(function(start) {
+      const day = quoteDayOf(start);
+      (quoteCalendar.days[day] = quoteCalendar.days[day] || []).push(start);
+    });
+
+    const firstDay = Object.keys(quoteCalendar.days).sort()[0];
+
+    if (!firstDay) {
+      quoteCalendarMessage(
+        "There are no open times online right now. Please call or text " + QUOTE_CALL_LINK + "."
+      );
+      return;
+    }
+
+    quoteCalendar.month = firstDay.slice(0, 7);
+    quoteCalendar.day = "";
+    quoteCalendarMessage(notice || "", notice);
+    document.getElementById("quoteCalendar").hidden = false;
+    quoteShowCalendar();
+
+  } catch (error) {
+
+    console.error("Booking calendar error:", error);
+    quoteCalendar.days = null;
+    quoteCalendarMessage(
+      "We couldn't load the available times. " +
+      '<button type="button" onclick="quoteLoadCalendar()">Try again</button>' +
+      " or call or text " + QUOTE_CALL_LINK + ".",
+      true
+    );
+
+  } finally {
+    quoteCalendar.loading = false;
+  }
+
+}
+
+
+// The calendar day of a start time in the business's time zone: "2027-01-08"
+function quoteDayOf(start) {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: quoteCalendar.timeZone,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).format(new Date(start));
+}
+
+
+function quoteFormatDay(day, options) {
+  return new Intl.DateTimeFormat("en-US", { timeZone: "UTC", ...options })
+    .format(new Date(day + "T00:00:00Z"));
+}
+
+
+function quoteFormatDate(start) {
+  return quoteFormatDay(quoteDayOf(start), {
+    weekday: "long",
+    month: "long",
+    day: "numeric",
+    year: "numeric"
+  });
+}
+
+
+function quoteFormatTime(start) {
+
+  const format = new Intl.DateTimeFormat("en-US", {
+    timeZone: quoteCalendar.timeZone,
+    hour: "numeric",
+    minute: "2-digit"
+  });
+
+  const from = new Date(start);
+  const to = new Date(from.getTime() + quoteCalendar.minutes * 60 * 1000);
+
+  return format.format(from) + " – " + format.format(to);
+
+}
+
+
+function quoteShowCalendar() {
+
+  const { days, month, day } = quoteCalendar;
+  const months = Object.keys(days).map(key => key.slice(0, 7)).sort();
+
+  document.getElementById("quoteMonthName").textContent =
+    quoteFormatDay(month + "-01", { month: "long", year: "numeric" });
+
+  document.getElementById("quotePrevMonth").disabled = month <= months[0];
+  document.getElementById("quoteNextMonth").disabled = month >= months[months.length - 1];
+
+  // Days of the month
+  const grid = document.getElementById("quoteDays");
+  const [year, monthNumber] = month.split("-").map(Number);
+  const firstWeekday = new Date(Date.UTC(year, monthNumber - 1, 1)).getUTCDay();
+  const dayCount = new Date(Date.UTC(year, monthNumber, 0)).getUTCDate();
+
+  grid.innerHTML = "";
+
+  ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].forEach(function(name) {
+    const weekday = document.createElement("div");
+    weekday.className = "quote-weekday";
+    weekday.textContent = name;
+    grid.appendChild(weekday);
+  });
+
+  for (let number = 1; number <= dayCount; number++) {
+
+    const key = month + "-" + String(number).padStart(2, "0");
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.className = "quote-day";
+    button.textContent = number;
+    button.disabled = !days[key];
+    button.classList.toggle("selected", key === day);
+    button.setAttribute("aria-pressed", key === day);
+    button.setAttribute("aria-label", quoteFormatDay(key, {
+      weekday: "long",
+      month: "long",
+      day: "numeric"
+    }));
+
+    if (number === 1) {
+      button.style.gridColumnStart = firstWeekday + 1;
+    }
+
+    button.addEventListener("click", function() {
+      quoteCalendar.day = key;
+      quoteData.start = "";
+      quoteShowCalendar();
+      document.querySelector(".quote-day.selected").focus();
+    });
+
+    grid.appendChild(button);
+
+  }
+
+  // Times on the chosen day
+  document.getElementById("quoteTimesTitle").textContent = day
+    ? quoteFormatDay(day, { weekday: "long", month: "long", day: "numeric" })
+    : "Choose a day to see its open times.";
+
+  const times = document.getElementById("quoteTimes");
+  times.innerHTML = "";
+
+  (days[day] || []).forEach(function(start) {
+
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.className = "quote-time";
+    button.textContent = quoteFormatTime(start);
+    button.classList.toggle("selected", start === quoteData.start);
+    button.setAttribute("aria-pressed", start === quoteData.start);
+
+    button.addEventListener("click", function() {
+      quoteData.start = start;
+      quoteCalendarMessage("");
+      quoteShowCalendar();
+      document.querySelector(".quote-time.selected").focus();
+    });
+
+    times.appendChild(button);
+
+  });
+
+}
+
+
+function quoteChangeMonth(step) {
+  const [year, month] = quoteCalendar.month.split("-").map(Number);
+  quoteCalendar.month =
+    new Date(Date.UTC(year, month - 1 + step, 1)).toISOString().slice(0, 7);
+  quoteShowCalendar();
+}
+
+document.getElementById("quotePrevMonth").addEventListener("click", () => quoteChangeMonth(-1));
+document.getElementById("quoteNextMonth").addEventListener("click", () => quoteChangeMonth(1));
+
+
+/* SUMMARY */
+
+function quoteShowSummary(id) {
+
+  const rows = [
+    ["Service", quoteData.service],
+    ["What you need done", quoteData.task],
+    ["ZIP Code", quoteData.zip],
+    ["Preferred Service Date", quoteFormatDate(quoteData.start)],
+    ["Preferred Time", quoteFormatTime(quoteData.start)],
+    ["Project Details", quoteData.details],
+    ["Name", quoteData.name],
+    ["Phone", quoteData.phone],
+    ["Email", quoteData.email || "—"]
+  ];
+
+  const summary = document.getElementById(id);
+  summary.innerHTML = "";
+
+  rows.forEach(function([label, value]) {
+
+    const row = document.createElement("div");
+    row.className = "quote-review-row";
+
+    const labelElement = document.createElement("div");
+    labelElement.className = "quote-review-label";
+    labelElement.textContent = label;
+
+    const valueElement = document.createElement("div");
+    valueElement.className = "quote-review-value";
+    valueElement.textContent = value;
+
+    row.append(labelElement, valueElement);
+    summary.appendChild(row);
+
+  });
+
+}
+
+
+/* SUBMIT */
+
+function quoteSetSending(sending) {
+
+  document
+    .querySelectorAll('.quote-step[data-step="7"] button')
+    .forEach(function(button) {
+      button.disabled = sending;
+    });
+
+  document.getElementById("quoteSubmitButton").textContent =
+    sending ? "Sending…" : "Submit Request";
+
+}
+
+
+document.getElementById("quoteForm").addEventListener("submit", async function(event) {
 
   event.preventDefault();
 
-  quoteSaveFields();
+  // Pressing Enter in a field submits the form. Before the last step, that
+  // should only move to the next one.
+  if (quoteCurrentStep < quoteTotalSteps) {
+    quoteNext();
+    return;
+  }
 
-  document.querySelectorAll(".quote-step").forEach(function(el) {
-    el.style.display = "none";
-  });
+  const message = document.getElementById("quoteSubmitMessage");
+  message.textContent = "";
+  quoteSetSending(true);
 
-  document.getElementById("quoteSuccess").style.display = "block";
+  let result;
 
-  document.querySelector(".quote-progress").style.display = "none";
+  try {
+    // Sent as plain text because Apps Script can't answer the extra
+    // cross-origin check browsers make for JSON.
+    result = await quoteCallApi({
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ requestId: quoteRequestId, ...quoteData })
+    });
+  } catch (error) {
+    console.error("Booking error:", error);
+    result = { ok: false, code: "no_answer" };
+  }
+
+  quoteSetSending(false);
+
+  if (result.ok) {
+    document.querySelector(".quote-progress").style.display = "none";
+    document.querySelector(".quote-step.active").classList.remove("active");
+    document.getElementById("quoteInvited").hidden = !result.invited;
+    quoteShowSummary("quoteSuccessReview");
+    document.getElementById("quoteSuccess").style.display = "block";
+    document.getElementById("quoteSuccessTitle").focus({ preventScroll: true });
+    quoteScrollToTop();
+    return;
+  }
+
+  if (result.code === "slot_taken") {
+    quoteData.start = "";
+    quoteLoadCalendar("That time was just booked. Please choose another one.");
+    quoteShowStep(4);
+    return;
+  }
+
+  message.innerHTML = result.code === "no_answer" || result.code === "server_error"
+    ? "We couldn't confirm your request. Please press Submit Request again (you won't be booked twice), or call or text " + QUOTE_CALL_LINK + "."
+    : "We couldn't book this online. Please call or text " + QUOTE_CALL_LINK + ".";
 
 });
 
@@ -2040,20 +2353,56 @@ document.getElementById("quoteForm").addEventListener("submit", function(event) 
 
 
 <script>
+async function loadInstagramPosts() {
 
-  document
-    .getElementById("quoteForm")
-    .addEventListener("submit", function(event) {
+  if (!GOOGLE_SCRIPT_URL) return;
 
-      event.preventDefault();
+  try {
 
-      alert(
-        "Thank you! Your request has been received. STAN ELECTRIC will contact you soon."
-      );
+    const response = await fetch(GOOGLE_SCRIPT_URL + "?feed=instagram");
+    const result = await response.json();
+    if (!result.ok) throw new Error(result.code);
+
+    const grid = document.getElementById("instagramGrid");
+
+    result.posts.forEach(function(post) {
+
+      const date = new Date(post.date).toLocaleDateString("en-US", {
+        month: "long",
+        day: "numeric",
+        year: "numeric"
+      });
+
+      const link = document.createElement("a");
+      link.className = "instagram-card";
+      link.href = post.link;
+      link.target = "_blank";
+      link.rel = "noopener";
+
+      const image = document.createElement("img");
+      image.src = post.image;
+      image.alt = "Instagram post from " + date;
+      image.loading = "lazy";
+
+      link.appendChild(image);
+      grid.appendChild(link);
 
     });
 
-</script> <script>
+    grid.hidden = result.posts.length === 0;
+
+  } catch (error) {
+    // The section still shows the link to the Instagram profile.
+    console.error("Instagram error:", error);
+  }
+
+}
+
+loadInstagramPosts();
+</script>
+
+
+<script>
 async function loadGoogleReviews() {
   try {
     const { Place } = await google.maps.importLibrary("places");
@@ -2071,6 +2420,13 @@ async function loadGoogleReviews() {
     if (!reviewsGrid || !place.reviews) return;
 
     reviewsGrid.innerHTML = "";
+    reviewsGrid.hidden = place.reviews.length === 0;
+
+    if (place.userRatingCount) {
+      document.getElementById("reviewsSummary").textContent =
+        "Rated " + place.rating.toFixed(1) + " out of 5 from " +
+        place.userRatingCount + " Google reviews.";
+    }
 
     place.reviews.forEach((review) => {
       const card = document.createElement("div");
@@ -2078,7 +2434,9 @@ async function loadGoogleReviews() {
 
       const stars = document.createElement("div");
       stars.className = "stars";
-      stars.textContent = "★★★★★";
+      stars.textContent = "★".repeat(review.rating) + "☆".repeat(5 - review.rating);
+      stars.setAttribute("role", "img");
+      stars.setAttribute("aria-label", review.rating + " out of 5 stars");
 
       const text = document.createElement("p");
       text.textContent = review.text || "";
